@@ -1,0 +1,124 @@
+/* ส่วนที่ 2: ตั้งค่าพื้นฐานและ Fluid Images */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Kanit', sans-serif;
+    transition: background-color 0.3s; /* เพื่อให้เห็นการเปลี่ยนสีพื้นหลังชัดเจน */
+}
+
+.fluid-img {
+    max-width: 100%; /* ส่วนที่ 2: Fluid Images */
+    height: 300fr;
+    display: block;
+    margin: 10px 0;
+}
+
+/* ส่วนที่ 2: Navigation (Flexbox) */
+nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1a1a1a;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+/* สไตล์เพิ่มเติมสำหรับรูปใน Aside */
+.profile-image-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.profile-pic {
+    border-radius: 8px; /* ทำมุมโค้งมนเล็กน้อย */
+    border-bottom: 3px solid #e10600; /* เพิ่มขีดเส้นใต้สีแดง Ferrari */
+}
+
+.img-caption {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* --- ส่วนที่ 3: Media Queries ตามขนาดหน้าจอ --- */
+@media (max-width: 479px) {
+    .profile-image-container {
+        max-width: 250px; /* ย่อขนาดรูปลงเมื่อดูในมือถือ */
+        margin: 20px auto;
+    }
+}
+
+/* 1. สมาร์ทโฟน (หน้าจอ < 480px) */
+@media (max-width: 479px) {
+    body {
+        background-color: #f0f0f0; /* เปลี่ยนสีพื้นหลังให้แตกต่างชัดเจน */
+    }
+
+    .grid-container {
+        display: grid;
+        /* ปรับเป็น 1 คอลัมน์ (Vertical Stack) */
+        grid-template-areas: 
+            "header"
+            "nav"
+            "sidebar"
+            "main"
+            "footer";
+        grid-template-columns: 1fr; 
+    }
+
+    header, nav, aside, main, footer {
+        padding: 15px;
+    }
+}
+
+/* 2. แท็บเล็ต (หน้าจอ 481px - 1024px) */
+@media (min-width: 480px) and (max-width: 1024px) {
+    body {
+        background-color: #e8e8e8;
+    }
+
+    h1 { font-size: 1.5rem; } /* ปรับขนาดตัวอักษรหัวข้อ */
+    h2 { font-size: 1.2rem; }
+
+    /* ใช้ Flexbox จัดระเบียบเนื้อหาภายใน main ไม่ให้อึดอัด */
+    .flex-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* 3. คอมพิวเตอร์ (หน้าจอ > 1025px) */
+@media (min-width: 1025px) {
+    body {
+        background-color: #ffffff;
+    }
+
+    .grid-container {
+        display: grid;
+        /* ใช้ fr แทน px ตามโจทย์ */
+        grid-template-columns: 1fr 3fr; 
+        grid-template-areas: 
+            "header header"
+            "nav nav"
+            "sidebar main"
+            "footer footer";
+        gap: 10px;
+    }
+}
+
+/* กำหนด Area Names */
+header { grid-area: header; background: #e10600; color: white; padding: 20px; text-align: center; }
+nav { grid-area: nav; }
+aside { grid-area: sidebar; background: #f4f4f4; padding: 20px; }
+main { grid-area: main; padding: 20px; }
+footer { grid-area: footer; background: #333; color: white; padding: 10px; text-align: center; }
